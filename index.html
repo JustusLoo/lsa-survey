@@ -45,17 +45,12 @@
           --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
           color-scheme: dark;
         }
-        body { background-image: none; }
       }
       * { box-sizing: border-box; }
       html { -webkit-text-size-adjust: 100%; }
       body {
         margin: 0;
-        background-color: var(--bg);
-        background-image: linear-gradient(rgba(253, 246, 236, 0.45), rgba(253, 246, 236, 0.45)), image-set(url("bg-faded.webp") type("image/webp"), url("bg-faded.jpg") type("image/jpeg"));
-        background-size: cover;
-        background-position: center top;
-        background-repeat: no-repeat;
+        background: var(--bg);
         color: var(--ink);
         font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
         font-size: 16px;
