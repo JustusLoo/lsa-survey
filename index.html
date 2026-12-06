@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>入園前アンケート｜Little Stars Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #fdf6ec;
+        --bg-soft: #fbeedd;
+        --card: #fffdf9;
+        --ink: #40382c;
+        --ink-soft: #7a6f5d;
+        --line: #ead9c2;
+        --accent: #1e7a5f;
+        --accent-ink: #ffffff;
+        --accent-soft: #e3f2ec;
+        --star: #f2a93b;
+        --star-soft: #fdf0d5;
+        --danger: #c0392b;
+        --danger-soft: #fdecea;
+        --shadow: 0 10px 30px rgba(120, 84, 30, 0.10);
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #211c15;
+          --bg-soft: #2a2318;
+          --card: #2e2820;
+          --ink: #f3ead9;
+          --ink-soft: #b8ab94;
+          --line: #4a4033;
+          --accent: #4cc39a;
+          --accent-ink: #12241c;
+          --accent-soft: #22382f;
+          --star: #f5bc58;
+          --star-soft: #3d331f;
+          --danger: #ff9a8a;
+          --danger-soft: #452a26;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+          color-scheme: dark;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+        font-size: 16px;
+        line-height: 1.7;
+      }
+      .wrap { max-width: 680px; margin: 0 auto; padding: 20px 16px 48px; }
+
+      /* ---------- header ---------- */
+      .hero { text-align: center; padding: 18px 8px 6px; }
+      .hero .stars { color: var(--star); letter-spacing: 10px; font-size: 15px; }
+      .hero h1 {
+        font-size: 24px; font-weight: 800; line-height: 1.45;
+        margin: 10px 0 6px;
+      }
+      .hero .sub {
+        display: inline-block; margin: 4px 0 0; padding: 3px 14px;
+        background: var(--star-soft); color: var(--ink);
+        border-radius: 999px; font-size: 13px; font-weight: 700;
+      }
+      .hero .lead { color: var(--ink-soft); font-size: 14px; margin: 14px auto 0; max-width: 30em; }
+
+      /* ---------- steps ---------- */
+      .steps {
+        display: flex; justify-content: center; gap: 0;
+        margin: 22px auto 20px; max-width: 420px; list-style: none; padding: 0;
+      }
+      .steps li {
+        flex: 1; text-align: center; position: relative;
+        font-size: 12px; font-weight: 700; color: var(--ink-soft);
+      }
+      .steps li::before {
+        content: ""; display: block; width: 26px; height: 26px; margin: 0 auto 4px;
+        border-radius: 50%; background: var(--card); border: 2px solid var(--line);
+      }
+      .steps li:not(:last-child)::after {
+        content: ""; position: absolute; top: 14px; left: calc(50% + 16px);
+        width: calc(100% - 32px); height: 2px; background: var(--line);
+      }
+      .steps li.on { color: var(--accent); }
+      .steps li.on::before { background: var(--accent); border-color: var(--accent); box-shadow: inset 0 0 0 4px var(--card); }
+      .steps li.done { color: var(--accent); }
+      .steps li.done::before { background: var(--accent); border-color: var(--accent); }
+
+      /* ---------- cards & fields ---------- */
+      .card {
+        background: var(--card); border: 1px solid var(--line);
+        border-radius: 18px; box-shadow: var(--shadow);
+        padding: 22px 18px; margin-bottom: 16px;
+      }
+      fieldset { border: 0; margin: 0 0 22px; padding: 0; }
+      fieldset:last-child { margin-bottom: 0; }
+      legend, .q-label {
+        font-size: 16px; font-weight: 800; line-height: 1.55;
+        padding: 0; margin-bottom: 4px; display: block; width: 100%;
+      }
+      .q-note { font-size: 13px; color: var(--ink-soft); margin: 0 0 10px; }
+      .req {
+        display: inline-block; vertical-align: 2px; margin-left: 8px;
+        background: var(--danger); color: #fff; font-size: 11px; font-weight: 700;
+        padding: 1px 8px; border-radius: 999px;
+      }
+      @media (prefers-color-scheme: dark) { .req { color: #2b130e; } }
+
+      .opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+      .opts.col { flex-direction: column; flex-wrap: nowrap; }
+      .opt {
+        display: flex; align-items: center; gap: 10px;
+        min-height: 48px; padding: 10px 14px;
+        background: var(--bg); border: 2px solid var(--line); border-radius: 12px;
+        cursor: pointer; font-size: 15px; font-weight: 500;
+        transition: border-color .15s, background .15s;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .opts:not(.col) .opt { flex: 1 1 calc(50% - 8px); }
+      @media (max-width: 380px) { .opts:not(.col) .opt { flex-basis: 100%; } }
+      .opt input { width: 20px; height: 20px; flex: none; accent-color: var(--accent); margin: 0; cursor: pointer; }
+      .opt:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+      .opt:has(input:disabled) { opacity: .45; cursor: not-allowed; }
+      .opt input:disabled { cursor: not-allowed; }
+
+      .other-box { margin-top: 10px; display: none; }
+      .other-box.open { display: block; }
+      .other-box label { font-size: 13px; font-weight: 700; color: var(--ink-soft); display: block; margin-bottom: 4px; }
+
+      input[type="text"], textarea {
+        width: 100%; min-height: 48px; padding: 11px 14px;
+        font: inherit; font-size: 16px; color: var(--ink);
+        background: var(--bg); border: 2px solid var(--line); border-radius: 12px;
+      }
+      textarea { min-height: 110px; resize: vertical; line-height: 1.6; }
+      input[type="text"]:focus, textarea:focus { outline: none; border-color: var(--accent); }
+
+      .count-note { font-size: 13px; font-weight: 700; color: var(--accent); margin: 8px 0 0; min-height: 1.4em; }
+      .count-note.over { color: var(--danger); }
+
+      .error-msg {
+        display: none; margin: 10px 0 0; padding: 9px 12px;
+        background: var(--danger-soft); color: var(--danger);
+        border-radius: 10px; font-size: 13.5px; font-weight: 700;
+      }
+      .error-msg.show { display: block; }
+      fieldset.invalid legend, fieldset.invalid .q-label { color: var(--danger); }
+
+      /* ---------- buttons ---------- */
+      .btn-row { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+      .btn {
+        min-height: 54px; width: 100%; border: 0; border-radius: 14px;
+        font: inherit; font-size: 17px; font-weight: 800; cursor: pointer;
+        padding: 12px 16px; -webkit-tap-highlight-color: transparent;
+      }
+      .btn-primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 6px 16px rgba(30, 122, 95, .28); }
+      .btn-primary:disabled { opacity: .6; cursor: wait; box-shadow: none; }
+      .btn-ghost { background: var(--card); color: var(--ink); border: 2px solid var(--line); }
+      .btn:active { transform: translateY(1px); }
+
+      /* ---------- confirm ---------- */
+      .confirm-list { margin: 0; }
+      .confirm-list .row { padding: 12px 0; border-bottom: 1px dashed var(--line); }
+      .confirm-list .row:last-child { border-bottom: 0; }
+      .confirm-list dt { font-size: 13px; font-weight: 800; color: var(--ink-soft); margin-bottom: 3px; }
+      .confirm-list dd { margin: 0; font-size: 15.5px; font-weight: 500; white-space: pre-wrap; word-break: break-word; }
+      .confirm-list dd.empty { color: var(--ink-soft); }
+      .send-error {
+        display: none; margin: 0 0 14px; padding: 12px 14px;
+        background: var(--danger-soft); color: var(--danger);
+        border-radius: 12px; font-size: 14px; font-weight: 700;
+      }
+      .send-error.show { display: block; }
+
+      /* ---------- done ---------- */
+      .done-box { text-align: center; padding: 14px 4px 6px; }
+      .done-box .big-star { font-size: 52px; color: var(--star); line-height: 1; }
+      .done-box h2 { font-size: 22px; font-weight: 800; margin: 12px 0 8px; }
+      .done-box p { color: var(--ink-soft); font-size: 14.5px; margin: 0 auto; max-width: 26em; }
+
+      /* ---------- footer ---------- */
+      footer { text-align: center; margin-top: 28px; color: var(--ink-soft); }
+      footer .thanks { font-size: 16px; font-weight: 800; color: var(--ink); margin: 0 0 6px; }
+      footer .school { font-size: 12.5px; margin: 0; line-height: 1.8; }
+      footer .school b { color: var(--accent); font-size: 13.5px; }
+
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header class="hero">
+        <div class="stars" aria-hidden="true">★ ★ ★</div>
+        <h1>お子さまの教育・保育について教えてください</h1>
+        <p class="sub">アンケート（1分程度）</p>
+        <p class="lead">入園をご検討中の保護者さまへのアンケートです。お気軽にご回答ください。</p>
+      </header>
+
+      <ol class="steps" aria-hidden="true">
+        <li id="step1" class="on">入力</li>
+        <li id="step2">確認</li>
+        <li id="step3">完了</li>
+      </ol>
+
+      <!-- ============ 入力画面 ============ -->
+      <section id="view-form">
+        <form id="survey" novalidate>
+          <div class="card">
+
+            <fieldset id="fs-age">
+              <legend>お子さまの年齢<span class="req">必須</span></legend>
+              <div class="opts">
+                <label class="opt"><input type="radio" name="age" value="0歳" />0歳</label>
+                <label class="opt"><input type="radio" name="age" value="1歳" />1歳</label>
+                <label class="opt"><input type="radio" name="age" value="2歳" />2歳</label>
+                <label class="opt"><input type="radio" name="age" value="3歳" />3歳</label>
+                <label class="opt"><input type="radio" name="age" value="4歳以上" />4歳以上</label>
+              </div>
+              <p class="error-msg" data-error-for="age">お子さまの年齢をお選びください。</p>
+            </fieldset>
+
+            <fieldset id="fs-q1">
+              <legend>① 現在、お子さまについて関心のあることは何ですか？</legend>
+              <p class="q-note">複数回答可・当てはまるものをすべてお選びください</p>
+              <div class="opts col">
+                <label class="opt"><input type="checkbox" name="q1" value="英語教育" />英語教育</label>
+                <label class="opt"><input type="checkbox" name="q1" value="小学校準備" />小学校準備</label>
+                <label class="opt"><input type="checkbox" name="q1" value="学習習慣" />学習習慣</label>
+                <label class="opt"><input type="checkbox" name="q1" value="コミュニケーション力" />コミュニケーション力</label>
+                <label class="opt"><input type="checkbox" name="q1" value="自主性" />自主性</label>
+                <label class="opt"><input type="checkbox" name="q1" value="人間関係" />人間関係</label>
+                <label class="opt"><input type="checkbox" name="q1" value="保育園・幼稚園探し" />保育園・幼稚園探し</label>
+                <label class="opt"><input type="checkbox" name="q1" value="その他" data-other="q1" />その他</label>
+              </div>
+              <div class="other-box" id="other-q1">
+                <label for="q1-other-text">「その他」の内容をご記入ください</label>
+                <input type="text" id="q1-other-text" autocomplete="off" />
+              </div>
+              <p class="error-msg" data-error-for="q1-other">「その他」を選んだ場合は、内容をご記入ください。</p>
+            </fieldset>
+
+            <fieldset id="fs-q2">
+              <legend>② 現在、子育てや教育で悩んでいることはありますか？</legend>
+              <p class="q-note">複数回答可・当てはまるものをすべてお選びください</p>
+              <div class="opts col">
+                <label class="opt"><input type="checkbox" name="q2" value="英語に触れる機会が少ない" />英語に触れる機会が少ない</label>
+                <label class="opt"><input type="checkbox" name="q2" value="子どもに合う園が見つからない" />子どもに合う園が見つからない</label>
+                <label class="opt"><input type="checkbox" name="q2" value="共働きで教育に時間をかけられない" />共働きで教育に時間をかけられない</label>
+                <label class="opt"><input type="checkbox" name="q2" value="人見知りが心配" />人見知りが心配</label>
+                <label class="opt"><input type="checkbox" name="q2" value="集中力が続かない" />集中力が続かない</label>
+                <label class="opt"><input type="checkbox" name="q2" value="特になし" />特になし</label>
+                <label class="opt"><input type="checkbox" name="q2" value="その他" data-other="q2" />その他</label>
+              </div>
+              <div class="other-box" id="other-q2">
+                <label for="q2-other-text">「その他」の内容をご記入ください</label>
+                <input type="text" id="q2-other-text" autocomplete="off" />
+              </div>
+              <p class="error-msg" data-error-for="q2-other">「その他」を選んだ場合は、内容をご記入ください。</p>
+            </fieldset>
+
+            <fieldset id="fs-q3">
+              <legend>③ 保育園・幼稚園を選ぶ際に重視することは何ですか？</legend>
+              <p class="q-note">3つまでお選びいただけます</p>
+              <div class="opts col">
+                <label class="opt"><input type="checkbox" name="q3" value="教育内容" />教育内容</label>
+                <label class="opt"><input type="checkbox" name="q3" value="英語環境" />英語環境</label>
+                <label class="opt"><input type="checkbox" name="q3" value="先生の質" />先生の質</label>
+                <label class="opt"><input type="checkbox" name="q3" value="安全性" />安全性</label>
+                <label class="opt"><input type="checkbox" name="q3" value="少人数制" />少人数制</label>
+                <label class="opt"><input type="checkbox" name="q3" value="通いやすさ" />通いやすさ</label>
+                <label class="opt"><input type="checkbox" name="q3" value="費用" />費用</label>
+                <label class="opt"><input type="checkbox" name="q3" value="保育時間" />保育時間</label>
+                <label class="opt"><input type="checkbox" name="q3" value="その他" data-other="q3" />その他</label>
+              </div>
+              <p class="count-note" id="q3-count"></p>
+              <div class="other-box" id="other-q3">
+                <label for="q3-other-text">「その他」の内容をご記入ください</label>
+                <input type="text" id="q3-other-text" autocomplete="off" />
+              </div>
+              <p class="error-msg" data-error-for="q3-other">「その他」を選んだ場合は、内容をご記入ください。</p>
+            </fieldset>
+
+            <fieldset id="fs-q4">
+              <legend>④ 英語保育園について不安なことはありますか？</legend>
+              <p class="q-note">複数回答可・当てはまるものをすべてお選びください</p>
+              <div class="opts col">
+                <label class="opt"><input type="checkbox" name="q4" value="本当に英語が身につくのか" />本当に英語が身につくのか</label>
+                <label class="opt"><input type="checkbox" name="q4" value="日本語への影響" />日本語への影響</label>
+                <label class="opt"><input type="checkbox" name="q4" value="費用" />費用</label>
+                <label class="opt"><input type="checkbox" name="q4" value="卒園後の進路" />卒園後の進路</label>
+                <label class="opt"><input type="checkbox" name="q4" value="子どもが馴染めるか" />子どもが馴染めるか</label>
+                <label class="opt"><input type="checkbox" name="q4" value="特になし" />特になし</label>
+                <label class="opt"><input type="checkbox" name="q4" value="その他" data-other="q4" />その他</label>
+              </div>
+              <div class="other-box" id="other-q4">
+                <label for="q4-other-text">「その他」の内容をご記入ください</label>
+                <input type="text" id="q4-other-text" autocomplete="off" />
+              </div>
+              <p class="error-msg" data-error-for="q4-other">「その他」を選んだ場合は、内容をご記入ください。</p>
+            </fieldset>
+
+            <fieldset id="fs-q5">
+              <label class="q-label" for="q5-text">⑤ お子さまに将来どんな大人になってほしいですか？</label>
+              <p class="q-note">自由にご記入ください（任意）</p>
+              <textarea id="q5-text" placeholder="例：自分の考えを持ち、周りの人を大切にできる大人"></textarea>
+            </fieldset>
+
+            <fieldset id="fs-q6">
+              <legend>⑥ 無料体験・見学に興味はありますか？<span class="req">必須</span></legend>
+              <div class="opts col">
+                <label class="opt"><input type="radio" name="q6" value="見学したい" />見学したい</label>
+                <label class="opt"><input type="radio" name="q6" value="無料体験したい" />無料体験したい</label>
+                <label class="opt"><input type="radio" name="q6" value="資料が欲しい" />資料が欲しい</label>
+                <label class="opt"><input type="radio" name="q6" value="今回は不要" />今回は不要</label>
+              </div>
+              <p class="error-msg" data-error-for="q6">いずれか1つをお選びください。</p>
+            </fieldset>
+
+            <fieldset id="fs-name">
+              <label class="q-label" for="name-text">お名前<span class="req">必須</span></label>
+              <input type="text" id="name-text" autocomplete="name" placeholder="例：山田 花子" />
+              <p class="error-msg" data-error-for="name">お名前をご記入ください。</p>
+            </fieldset>
+
+            <fieldset id="fs-contact">
+              <label class="q-label" for="contact-text">ご連絡先<span class="req">必須</span></label>
+              <input type="text" id="contact-text" autocomplete="tel" placeholder="電話番号またはメールアドレス" />
+              <p class="q-note">ご連絡にのみ使用いたします。</p>
+              <p class="error-msg" data-error-for="contact">ご連絡先をご記入ください。</p>
+            </fieldset>
+
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="to-confirm">確認画面へ</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ============ 確認画面 ============ -->
+      <section id="view-confirm" hidden>
+        <div class="card">
+          <p class="send-error" id="send-error">送信できませんでした。通信環境をご確認のうえ、もう一度「送信する」を押してください。入力内容はそのまま残っています。</p>
+          <dl class="confirm-list" id="confirm-list"></dl>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="send-btn">送信する</button>
+          <button type="button" class="btn btn-ghost" id="back-btn">修正する</button>
+        </div>
+      </section>
+
+      <!-- ============ 完了画面 ============ -->
+      <section id="view-done" hidden>
+        <div class="card">
+          <div class="done-box">
+            <div class="big-star" aria-hidden="true">★</div>
+            <h2>送信ありがとうございました</h2>
+            <p>アンケートを受け付けました。内容を確認のうえ、園よりご連絡させていただく場合がございます。</p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p class="thanks">ご協力ありがとうございました</p>
+        <p class="school"><b>Little Stars Academy</b><br />英語で「学ぶ」のではなく、英語で「生活する」イマージョン保育園</p>
+      </footer>
+    </div>
+
+    <!-- 送信用の隠しフォーム（Google Apps Script へ POST） -->
+    <form id="sender" method="POST" target="send-frame" action="https://script.google.com/macros/s/AKfycbwlULrjj81QM6g8NCCv9v8rV8aZ-VeQBJuhhCboT-NRWTI0-IGibNoJjDcGLKN-Pc99/exec" hidden>
+      <input type="hidden" name="payload" id="payload" value="" />
+    </form>
+    <iframe name="send-frame" id="send-frame" title="" hidden></iframe>
+
+    <script>
+      (function () {
+        "use strict";
+        var $ = function (s, r) { return (r || document).querySelector(s); };
+        var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+        var viewForm = $("#view-form"), viewConfirm = $("#view-confirm"), viewDone = $("#view-done");
+        var steps = [$("#step1"), $("#step2"), $("#step3")];
+
+        function showView(n) {
+          viewForm.hidden = n !== 1;
+          viewConfirm.hidden = n !== 2;
+          viewDone.hidden = n !== 3;
+          steps.forEach(function (li, i) {
+            li.classList.toggle("on", i === n - 1);
+            li.classList.toggle("done", i < n - 1);
+          });
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        /* ---------- 「その他」テキスト欄の表示切替 ---------- */
+        ["q1", "q2", "q3", "q4"].forEach(function (name) {
+          var box = document.querySelector('input[name="' + name + '"][data-other]');
+          var wrap = $("#other-" + name);
+          box.addEventListener("change", function () {
+            wrap.classList.toggle("open", box.checked);
+            if (box.checked) { $("#" + name + "-other-text").focus(); }
+          });
+        });
+
+        /* ---------- ③ 最大3つまで ---------- */
+        var q3boxes = $$('input[name="q3"]');
+        var q3count = $("#q3-count");
+        function refreshQ3() {
+          var checked = q3boxes.filter(function (b) { return b.checked; });
+          var n = checked.length;
+          q3boxes.forEach(function (b) { b.disabled = !b.checked && n >= 3; });
+          if (n === 0) { q3count.textContent = "3つまで選べます"; q3count.classList.remove("over"); }
+          else if (n < 3) { q3count.textContent = n + "つ選択中（あと" + (3 - n) + "つ選べます）"; q3count.classList.remove("over"); }
+          else { q3count.textContent = "3つ選択中（上限です。変更する場合は1つ外してください）"; q3count.classList.remove("over"); }
+        }
+        q3boxes.forEach(function (b) {
+          b.addEventListener("change", function () {
+            var n = q3boxes.filter(function (x) { return x.checked; }).length;
+            if (n > 3) {
+              b.checked = false;
+              q3count.textContent = "3つまでしか選べません";
+              q3count.classList.add("over");
+              return;
+            }
+            refreshQ3();
+          });
+        });
+        refreshQ3();
+
+        /* ---------- 回答の読み取り ---------- */
+        function radioVal(name) {
+          var el = document.querySelector('input[name="' + name + '"]:checked');
+          return el ? el.value : "";
+        }
+        function multiVal(name) {
+          var out = [];
+          $$('input[name="' + name + '"]:checked').forEach(function (b) {
+            if (b.value === "その他") {
+              var t = $("#" + name + "-other-text").value.trim();
+              out.push(t ? "その他：" + t : "その他");
+            } else {
+              out.push(b.value);
+            }
+          });
+          return out;
+        }
+        function collect() {
+          return {
+            token: "lsa-survey-2026",
+            age: radioVal("age"),
+            q1: multiVal("q1"),
+            q2: multiVal("q2"),
+            q3: multiVal("q3"),
+            q4: multiVal("q4"),
+            q5: $("#q5-text").value.trim(),
+            q6: radioVal("q6"),
+            name: $("#name-text").value.trim(),
+            contact: $("#contact-text").value.trim()
+          };
+        }
+
+        /* ---------- バリデーション ---------- */
+        function setError(fsId, errKey, on) {
+          var fs = $("#" + fsId);
+          var msg = document.querySelector('[data-error-for="' + errKey + '"]');
+          if (fs) fs.classList.toggle("invalid", on);
+          if (msg) msg.classList.toggle("show", on);
+          return on;
+        }
+        function validate() {
+          var firstBad = null;
+          function mark(fsId, errKey, bad) {
+            setError(fsId, errKey, bad);
+            if (bad && !firstBad) firstBad = $("#" + fsId);
+          }
+          mark("fs-age", "age", !radioVal("age"));
+          ["q1", "q2", "q3", "q4"].forEach(function (name) {
+            var other = document.querySelector('input[name="' + name + '"][data-other]');
+            mark("fs-" + name, name + "-other", other.checked && !$("#" + name + "-other-text").value.trim());
+          });
+          mark("fs-q6", "q6", !radioVal("q6"));
+          mark("fs-name", "name", !$("#name-text").value.trim());
+          mark("fs-contact", "contact", !$("#contact-text").value.trim());
+          if (firstBad) {
+            firstBad.scrollIntoView({ behavior: "smooth", block: "center" });
+            return false;
+          }
+          return true;
+        }
+        /* 入力したらエラー表示を消す */
+        $("#survey").addEventListener("input", function (e) {
+          var fs = e.target.closest("fieldset");
+          if (fs) {
+            fs.classList.remove("invalid");
+            $$(".error-msg", fs).forEach(function (m) { m.classList.remove("show"); });
+          }
+        });
+        $("#survey").addEventListener("change", function (e) {
+          var fs = e.target.closest("fieldset");
+          if (fs) {
+            fs.classList.remove("invalid");
+            $$(".error-msg", fs).forEach(function (m) { m.classList.remove("show"); });
+          }
+        });
+
+        /* ---------- 確認画面 ---------- */
+        var LABELS = [
+          ["age", "お子さまの年齢"],
+          ["q1", "① 関心のあること"],
+          ["q2", "② 子育て・教育の悩み"],
+          ["q3", "③ 園選びで重視すること"],
+          ["q4", "④ 英語保育園への不安"],
+          ["q5", "⑤ 将来どんな大人になってほしいですか"],
+          ["q6", "⑥ 無料体験・見学に興味はありますか"],
+          ["name", "お名前"],
+          ["contact", "ご連絡先"]
+        ];
+        function renderConfirm(data) {
+          var dl = $("#confirm-list");
+          dl.innerHTML = "";
+          LABELS.forEach(function (pair) {
+            var v = data[pair[0]];
+            var text = Array.isArray(v) ? v.join("、") : v;
+            var row = document.createElement("div");
+            row.className = "row";
+            var dt = document.createElement("dt");
+            dt.textContent = pair[1];
+            var dd = document.createElement("dd");
+            if (text) { dd.textContent = text; } else { dd.textContent = "（未回答）"; dd.className = "empty"; }
+            row.appendChild(dt); row.appendChild(dd);
+            dl.appendChild(row);
+          });
+        }
+
+        $("#to-confirm").addEventListener("click", function () {
+          if (!validate()) return;
+          renderConfirm(collect());
+          $("#send-error").classList.remove("show");
+          showView(2);
+        });
+        $("#back-btn").addEventListener("click", function () { showView(1); });
+
+        /* ---------- 送信 ---------- */
+        var sending = false, sendTimer = null;
+        var sendBtn = $("#send-btn"), backBtn = $("#back-btn");
+        var frame = $("#send-frame");
+
+        frame.addEventListener("load", function () {
+          if (!sending) return; /* 初回ロードは無視 */
+          sending = false;
+          if (sendTimer) { clearTimeout(sendTimer); sendTimer = null; }
+          sendBtn.disabled = false; backBtn.disabled = false;
+          sendBtn.textContent = "送信する";
+          showView(3);
+        });
+
+        sendBtn.addEventListener("click", function () {
+          if (sending) return;
+          var data = collect();
+          $("#payload").value = JSON.stringify(data);
+          sending = true;
+          $("#send-error").classList.remove("show");
+          sendBtn.disabled = true; backBtn.disabled = true;
+          sendBtn.textContent = "送信中…";
+          $("#sender").submit();
+          sendTimer = setTimeout(function () {
+            if (!sending) return;
+            sending = false;
+            sendBtn.disabled = false; backBtn.disabled = false;
+            sendBtn.textContent = "送信する";
+            $("#send-error").classList.add("show");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }, 20000);
+        });
+      })();
+    </script>
+  </body>
+</html>
