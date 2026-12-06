@@ -60,6 +60,11 @@
 
       /* ---------- header ---------- */
       .hero { text-align: center; padding: 18px 8px 6px; }
+      .hero-img {
+        width: 100%; display: block; border-radius: 18px;
+        box-shadow: var(--shadow); aspect-ratio: 1600 / 791; object-fit: cover;
+        margin: 0 0 14px;
+      }
       .hero .stars { color: var(--star); letter-spacing: 10px; font-size: 15px; }
       .hero h1 {
         font-size: 24px; font-weight: 800; line-height: 1.45;
@@ -199,6 +204,10 @@
     <div class="wrap">
 
       <header class="hero">
+        <picture>
+          <source srcset="hero.webp" type="image/webp" />
+          <img class="hero-img" src="hero.jpg" alt="Little Stars Academy の教室のイラスト" width="1600" height="791" />
+        </picture>
         <div class="stars" aria-hidden="true">★ ★ ★</div>
         <h1>お子さまの教育・保育について教えてください</h1>
         <p class="sub">アンケート（1分程度）</p>
